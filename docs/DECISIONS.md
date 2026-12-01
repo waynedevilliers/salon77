@@ -371,6 +371,22 @@ shortened from the Pilates page of the old website.
 Why: Owner's choice: the course cards should show the same weekly classes as
 the timetable. The remaining differences are listed in REMAINING.
 
+## 2026-12-01: Dev tools: vitest 5, knip 6, @types/node 22
+
+Status: done
+
+Decision: vitest and @vitest/coverage-v8 5.1.0 and knip 6.45.1. @types/node
+goes back from 26 to 22 (22.20.5) to match the Node version in `.nvmrc`;
+Dependabot skips its major updates and updates vitest with `@vitest/*` as one
+group. `tailwindcss` (4.3.5, already installed through @tailwindcss/postcss)
+is listed as a dev dependency, since `app/globals.css` imports it. The test
+setup imports `@testing-library/jest-dom/vitest`, which types the matchers
+for vitest 5.
+
+Why: Owner's choice. Types for a newer Node let code use functions Node 22
+does not have. Dependabot opened vitest and its coverage package as two pull
+requests, and neither could install alone.
+
 ## Open questions (for the client)
 
 - Kontakt calls Mercedes Sebald Arguisuelas "2. Vorsitzende"; the Impressum

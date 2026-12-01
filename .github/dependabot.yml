@@ -7,7 +7,17 @@ updates:
     # Waits until a release is two weeks old, like the rule for manual updates.
     cooldown:
       default-days: 14
+    # @types/node follows the Node version in .nvmrc (22), not the newest Node.
+    ignore:
+      - dependency-name: '@types/node'
+        update-types:
+          - version-update:semver-major
     groups:
+      # vitest and @vitest/* must move together, or npm cannot install them.
+      vitest:
+        patterns:
+          - vitest
+          - '@vitest/*'
       minor-and-patch:
         update-types:
           - minor

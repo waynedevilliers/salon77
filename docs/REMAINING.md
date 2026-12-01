@@ -1,6 +1,6 @@
 # Remaining work
 
-Status as of 2026-11-26 (`main` at PR #45). The site is built and ready for
+Status as of 2026-12-01 (`main` at PR #55). The site is built and ready for
 launch apart from the Datenschutz text; the registration form is secured and
 switched off until that text is in. Tooling, tests and agents are in place.
 
@@ -66,15 +66,14 @@ Last agent reports: `docs/reviews/2026-11-24-*.md` (full run) and
 
 ### 2. Owner
 
-- Install a newer Node 22 (`nvm install 22`): installed is 22.17.0, but
-  undici (a dev dependency of jsdom) needs 22.19 or newer, and CI already
-  uses the newest 22.
 - Email (SMTP) settings for the registration form on the host:
   `EMAIL_HOST`, `EMAIL_FROM`, `REGISTRATION_EMAIL` and, if needed,
   `EMAIL_USER`/`EMAIL_PASS` (see `.env.example`).
-- Dependabot: merge the major updates one at a time (jsdom, Vitest,
-  @vitejs/plugin-react), letting CI run after each. None were open on
-  2026-11-26; check `gh pr list`.
+- Dependabot: merge the major updates one at a time, letting CI run after
+  each. vitest and `@vitest/*` come as one group; @types/node majors are
+  skipped (it follows Node 22). If `npm install` of a vitest major fails with
+  "Cannot read properties of null (reading 'edgesOut')", run it with
+  `npx npm@11.21.2 install` (an npm 10 bug), then check the `libc` lines.
 
 ### 3. When we resume (code, in this order)
 
