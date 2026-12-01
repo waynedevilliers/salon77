@@ -47,14 +47,14 @@ Last agent reports: `docs/reviews/2026-11-24-*.md` (full run) and
   - Bass (Montag and Freitag ab 14:00 Uhr) is not in the timetable.
   - Akkordeon: the timetable has two groups (Crash-Gruppe, leicht
     Fortgeschrittene, and Fortgeschrittene); the card shows only the times.
-- Course texts in "Sie" instead of "du": Akkordeon ("Erlernen Sie"),
-  Fotografie ("Erlernen Sie"), Moderner Tanz ("Erkunden Sie Ihr").
   - Ages differ: card "Modernes Kinderballett (ab 5 Jahre)", timetable
     "ab 6"; card "Kreativer Kindertanz (4-5 Jahre)", timetable "ab 4"; the
     timetable also has "Kinderballett (ab 8 mit Vorkenntnisse)".
   - Is the Friday "Ballet" (19:00 - 20:30 Uhr) the same "Ballett für
     Erwachsene" class? The card now lists it.
   - Simon Ort (teacher data) or Simon Orth (Impressum)?
+- Course texts in "Sie" instead of "du": Akkordeon ("Erlernen Sie"),
+  Fotografie ("Erlernen Sie"), Moderner Tanz ("Erkunden Sie Ihr").
 
 ### Open bug
 
