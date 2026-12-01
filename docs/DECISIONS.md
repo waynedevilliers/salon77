@@ -345,6 +345,20 @@ breadcrumb bar keeps its height. Hsiu-Yun Lu's ‹ › arrows stay at 36px (see
 
 Why: Most visitors are on a phone (mobile check, 2026-11-24).
 
+## 2026-12-01: Exception to the two-week rule for cross-spawn 7.1.0
+
+Status: done
+
+Decision: cross-spawn 7.1.0 (released 2026-11-28) replaces 7.0.6, although
+the rule asks for versions at least two weeks old. Every other version in the
+same fix meets the rule (typescript-eslint 8.73.0, released 2026-11-16).
+Only the lockfile changes.
+
+Why: `npm audit` failed on `main` with a critical advisory
+(GHSA-ghv9-86vm-4v8m, command injection on Windows, reached through ESLint)
+and blocked CI on every pull request. No fixed version was two weeks old.
+7.1.0 is the oldest fixed version. The owner chose to fix it now.
+
 ## 2026-12-01: Course cards follow the Wochenkurse timetable
 
 Status: done
