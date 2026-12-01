@@ -1,8 +1,5 @@
 # Salon77 Website
 
-> TODO(client): the club confirms who owns the code and on which terms it may
-> be used. Until then, see "Copyright" at the end. No licence is granted.
-
 The website of Salon77, the Würzburger Künstlerinitiative e.V. It presents
 the courses, teachers, events and rooms, and takes registrations for the
 Klein-Montmartre market. It is built with Next.js, React and TypeScript and

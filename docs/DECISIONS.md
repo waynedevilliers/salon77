@@ -382,9 +382,10 @@ requests, and neither could install alone.
 Status: done
 
 Decision: The code, texts and images belong to Salon 77 e.V. The repository
-is public but not open source: there is no LICENSE file, and the README ends
-with a copyright notice. The exact legal name is still to be confirmed by the
-club (TODO(client) in the README).
+is public but not open source: all rights reserved, no LICENSE file,
+`"license": "UNLICENSED"` in package.json, and a copyright notice at the end of
+the README. The exact legal name is still to be confirmed by the club
+(TODO(client) in the README).
 
 Why: The owner's choice before handing the site over for hosting.
 
