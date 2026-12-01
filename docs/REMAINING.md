@@ -42,12 +42,13 @@ Last agent reports: `docs/reviews/2026-11-24-*.md` (full run) and
 - Profiles for the teachers without one (`TODO(client)` in
   `components/CourseCard.tsx`).
 - Course cards vs the Wochenkurse timetable (owner to decide):
-  - Akkordeon card says "Nach Vereinbarung"; the timetable has Dienstag
-    14:45 - 15:45 and 17:30 - 18:30 Uhr.
-  - Pilates (Hsiu-Yun Lu, Montag and Donnerstag) has no course card.
   - Kindertanz & -Ballett card shows Freitag 15:00 - 16:20 Uhr; the
     timetable has two slots (15:00 - 16:00 and 15:30 - 16:20 Uhr).
   - Bass (Montag and Freitag ab 14:00 Uhr) is not in the timetable.
+  - Akkordeon: the timetable has two groups (Crash-Gruppe, leicht
+    Fortgeschrittene, and Fortgeschrittene); the card shows only the times.
+- Course texts in "Sie" instead of "du": Akkordeon ("Erlernen Sie"),
+  Fotografie ("Erlernen Sie"), Moderner Tanz ("Erkunden Sie Ihr").
   - Ages differ: card "Modernes Kinderballett (ab 5 Jahre)", timetable
     "ab 6"; card "Kreativer Kindertanz (4-5 Jahre)", timetable "ab 4"; the
     timetable also has "Kinderballett (ab 8 mit Vorkenntnisse)".
@@ -162,3 +163,5 @@ Last agent reports: `docs/reviews/2026-11-24-*.md` (full run) and
   noindex), README updated.
 - Asami Krisan's course card shows her Friday ballet (19:00 - 20:30 Uhr),
   as confirmed by the client on 2026-11-11.
+- Akkordeon card lists the two Tuesday times; Pilates is the fourth course
+  on Hsiu-Yun Lu's card (text from the old Pilates page).

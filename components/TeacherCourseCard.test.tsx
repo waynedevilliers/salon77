@@ -15,13 +15,14 @@ describe('TeacherCourseCard', () => {
     render(<TeacherCourseCard courses={hsiuYun} />);
     expect(shownTitle()).toBe('Kindertanz & -Ballett');
     expect(screen.getByText(hsiuYun[0].description)).toBeVisible();
-    expect(screen.getByText('Kurs 1 von 3')).toBeVisible();
+    expect(screen.getByText('Kurs 1 von 4')).toBeVisible();
   });
 
   it('flips to the next course and back to the first', () => {
     render(<TeacherCourseCard courses={hsiuYun} />);
     for (const title of [
       'Moderner Tanz: Zeitgenössischer Tanz',
+      'Pilates',
       'Taiji',
       'Kindertanz & -Ballett',
     ]) {
@@ -34,7 +35,7 @@ describe('TeacherCourseCard', () => {
     render(<TeacherCourseCard courses={hsiuYun} />);
     fireEvent.click(screen.getByRole('button', { name: 'Vorheriger Kurs' }));
     expect(shownTitle()).toBe('Taiji');
-    expect(screen.getByText('Kurs 3 von 3')).toBeVisible();
+    expect(screen.getByText('Kurs 4 von 4')).toBeVisible();
   });
 
   it('shows her photo once to screen readers', () => {

@@ -345,6 +345,18 @@ breadcrumb bar keeps its height. Hsiu-Yun Lu's ‹ › arrows stay at 36px (see
 
 Why: Most visitors are on a phone (mobile check, 2026-11-24).
 
+## 2026-12-01: Course cards follow the Wochenkurse timetable
+
+Status: done
+
+Decision: The Akkordeon card lists its two Tuesday times from the timetable
+instead of "Nach Vereinbarung". Pilates becomes the fourth course on Hsiu-Yun
+Lu's card ("Kurs 3 von 4"), with Monday and Thursday times; its description is
+shortened from the Pilates page of the old website.
+
+Why: Owner's choice: the course cards should show the same weekly classes as
+the timetable. The remaining differences are listed in REMAINING.
+
 ## Open questions (for the client)
 
 - Kontakt calls Mercedes Sebald Arguisuelas "2. Vorsitzende"; the Impressum
