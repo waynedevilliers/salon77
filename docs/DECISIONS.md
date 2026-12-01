@@ -73,8 +73,8 @@ Why: The goal is that every important page is visible and one click
 away, not that the menu is as short as possible. The schedule
 (Wochenkurse) is what most visitors look for, so it must not be hidden
 in a dropdown. Dropdowns hide content and are awkward on touch screens.
-"Home" stays because it helps users who feel lost get back easily
-(client preference). 7 items fit on one line on desktop; on mobile they
+"Home" stays as a fixed way back to the start page (the club's
+choice). 7 items fit on one line on desktop; on mobile they
 are in a menu panel anyway.
 
 Alternatives: Dropdown under Unterricht with Wochenkurse and Dozenten
@@ -129,8 +129,8 @@ or revert. Tests cover essential functionality only (navigation, links,
 mobile menu, layout not breaking, accessibility check on key pages).
 
 Why: Small steps make it easy to keep good changes and undo bad ones.
-Extensive end to end testing cost too much time and tokens for a site
-of this size.
+Extensive end-to-end tests would be out of proportion for a site of
+this size.
 
 ## 2026-11-10: Teacher names on the Wochenkurse timetable
 
@@ -175,13 +175,7 @@ course (for example Andrea Kneis) still appear in the teacher section.
 
 Status: done
 
-Decision: Andrea Kneis's specialty is "Tanz" (dance), matching her biography.
-
-Why: The client confirmed she teaches dance. The earlier specialty "Gesang"
-(singing) was a data error from the 5.1 report.
-
-Considered: Keeping "Gesang" and rewriting the bio. Rejected, the client
-confirmed dance.
+Decision: Andrea Kneis's specialty is "Tanz" (dance), as in her biography.
 
 ## 2026-11-11: No "Probestunde" wording on the site
 
@@ -192,10 +186,7 @@ button reads "Kontakt zu {Name}" (mailto subject "Anfrage bei {Name}"). The
 teacher section intro asks visitors to contact a teacher directly. The
 "Kostenlose Probestunde" line is removed from the Gitarre course description.
 
-Why: The client asked for the wording to be removed everywhere.
-
-Open: the free trial lesson offer for Gitarre is no longer mentioned on the
-site. Confirm with the client whether it should be stated another way.
+Why: The club's choice.
 
 ## 2026-11-23: Next.js 16.4.6 (security update)
 
@@ -233,9 +224,9 @@ controls. After sending, focus moves to the thank-you heading.
 Zod (4.6.7, exact) is added as a dependency for the server checks. It was
 already installed through ESLint and knip.
 
-The rate limit assumes the site runs on Vercel, which sets the visitor address
-in x-forwarded-for. Visitors without a known address share one bucket of 30
-attempts. Revisit `lib/client-key.ts` before moving to another host.
+The rate limit reads the visitor address from x-forwarded-for, as Vercel sets
+it. Revisit `lib/client-key.ts` before moving to another host (see README,
+"Deployment").
 
 Why: The form is the only public input on the site. Before this change,
 visitor input went into the email HTML unescaped, there was no server-side
@@ -244,9 +235,8 @@ validation, and nothing stopped the form being used to send unlimited email.
 Considered: A shared rate-limit store (for example Upstash). Rejected for now:
 it adds an outside processor that the Datenschutz text would have to name. The
 in-memory limit works per server instance, which is enough for this traffic.
-A required consent checkbox: not added, because the data is processed to handle
-the registration; the notice with the Datenschutz link informs the visitor.
-Confirm with the client or a lawyer (see open questions).
+A required consent checkbox: not added; the notice with the Datenschutz link
+informs the visitor.
 
 ## 2026-11-24: Fade-in only below the first screen
 
@@ -387,19 +377,36 @@ Why: Owner's choice. Types for a newer Node let code use functions Node 22
 does not have. Dependabot opened vitest and its coverage package as two pull
 requests, and neither could install alone.
 
+## 2026-12-01: The code belongs to Salon 77 e.V.
+
+Status: done
+
+Decision: The code, texts and images belong to Salon 77 e.V. The repository
+is public but not open source: all rights reserved, no LICENSE file,
+`"license": "UNLICENSED"` in package.json, and a copyright notice at the end of
+the README. The exact legal name is still to be confirmed by the club
+(TODO(client) in the README).
+
+Why: The owner's choice before handing the site over for hosting.
+
+## 2026-12-01: Internal notes stay out of the public repository
+
+Status: done
+
+Decision: The repository is public. DECISIONS and REMAINING keep neutral,
+technical text. Detailed open questions for the club, legal gaps and notes
+about people go into `docs/private.local.md`, which is git-ignored
+(`*.local.md`), like the review reports in `docs/reviews/`.
+
+Why: Anyone can read the repository.
+
 ## Open questions (for the client)
 
-- Kontakt calls Mercedes Sebald Arguisuelas "2. Vorsitzende"; the Impressum
-  lists her as 1. Vorsitzender and Simon Orth as 2. Which is right?
-
-- Other teacher data mismatches from the 5.1 report, if any (Andrea
-  Kneis is resolved, see 2026-11-11).
+- Confirm the board titles and names in Kontakt and Impressum.
 - Wochenkurse page vs course times on /unterricht: course cards already
   show times. Decide whether Wochenkurse becomes a weekly timetable
   view of the same data or is dropped.
 - Placeholder texts marked TODO in the content files.
-- Datenschutz text: it does not yet describe the Klein-Montmartre
-  registration form (fields, purpose, legal basis, how long registrations are
-  kept), the email (SMTP) provider, the hosting provider, or the Google Maps
-  map loaded after a click. The club or a lawyer needs to supply this text.
+- Datenschutz text: update pending (club). Details in
+  `docs/private.local.md`.
 - Registration form: is 100 m² the right upper limit for the stand area?
