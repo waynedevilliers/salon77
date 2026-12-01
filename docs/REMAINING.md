@@ -128,6 +128,9 @@ Last agent reports: `docs/reviews/2026-11-24-*.md` (full run) and
 - `lighthouserc.json` uses the desktop preset (desktop speed on a phone-sized
   screen), so the "mobile" budgets are measured at desktop speed. Switch to
   mobile throttling as its own step: CI's Lighthouse results will change.
+- `/uebersicht` is not in `lighthouserc.json`: it is noindex on purpose, so
+  its SEO score (0.69) failed the 0.9 budget on `main`. Add it back when the
+  page has content and is indexed again.
 - The active menu item has no `aria-current` (`components/NavLink.tsx`).
 
 - Some older components use raw Tailwind greys (for example
