@@ -142,6 +142,7 @@ Read only agents in `.claude/agents/`. Each writes one report to
 | `mobile-view` | `npm run mobile-check`: sideways scroll, first screen, tap targets, text size | after layout or navigation changes |
 | `performance` | Lighthouse on the production build, images, JavaScript, fonts | after image or external changes, before launch |
 | `datenschutz` | `npm run privacy-scan` vs the Datenschutz text, services, the registration form | before launch, after any new service or form field, monthly |
+| `seo` | search engines, local search and AI assistants (GEO): metadata, JSON-LD, sitemap, robots, llms.txt, consistent facts, redirects | before launch, after new or renamed pages or changed texts, monthly |
 
 The command `/client-list` writes a German message for the club with every
 open question. Next steps are in [docs/REMAINING.md](docs/REMAINING.md).

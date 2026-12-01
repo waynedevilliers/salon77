@@ -400,6 +400,22 @@ about people go into `docs/private.local.md`, which is git-ignored
 
 Why: Anyone can read the repository.
 
+## 2026-12-01: SEO and GEO agent
+
+Status: done
+
+Decision: A sixth read-only agent, `seo` (`.claude/agents/seo.md`), checks
+how the site is found in search engines, in local search and by AI
+assistants (GEO): metadata, JSON-LD, sitemap, robots and AI crawlers,
+llms.txt, plain-text facts, consistent name, address and phone, internal
+links and redirects from the old site. It checks the production build
+locally and sends nothing to outside services; external profiles (Search
+Console, Bing Webmaster Tools, Google Business Profile) go on a list for the
+owner. Which AI crawlers to allow stays the owner's decision.
+
+Why: The owner wants the club to come up in search and in AI assistants
+such as ChatGPT and Claude.
+
 ## Open questions (for the client)
 
 - Confirm the board titles and names in Kontakt and Impressum.
