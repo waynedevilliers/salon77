@@ -5,7 +5,6 @@
       "startServerReadyPattern": "Ready",
       "url": [
         "http://localhost:3300/",
-        "http://localhost:3300/uebersicht",
         "http://localhost:3300/unterricht",
         "http://localhost:3300/wochenkurse",
         "http://localhost:3300/dozenten",
