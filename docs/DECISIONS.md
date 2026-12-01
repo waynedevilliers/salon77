@@ -134,8 +134,8 @@ of this size.
 
 ## 2026-11-10: Teacher names on the Wochenkurse timetable
 
-Status: done, teachers for Pilates, Afrikanisches Trommeln, Sevillanas and
-Ballet (Freitag) still missing
+Status: done; the teachers for Pilates, Afrikanisches Trommeln, Sevillanas
+and Ballet (Freitag) were confirmed on 2026-11-11 (see below)
 
 Decision: Each weekly course shows its teacher ("mit Name") and the name
 links to the teacher profile. Courses without a known teacher show no name.
@@ -358,6 +358,18 @@ Why: `npm audit` failed on `main` with a critical advisory
 (GHSA-ghv9-86vm-4v8m, command injection on Windows, reached through ESLint)
 and blocked CI on every pull request. No fixed version was two weeks old.
 7.1.0 is the oldest fixed version. The owner chose to fix it now.
+
+## 2026-12-01: Course cards follow the Wochenkurse timetable
+
+Status: done
+
+Decision: The Akkordeon card lists its two Tuesday times from the timetable
+instead of "Nach Vereinbarung". Pilates becomes the fourth course on Hsiu-Yun
+Lu's card ("Kurs 3 von 4"), with Monday and Thursday times; its description is
+shortened from the Pilates page of the old website.
+
+Why: Owner's choice: the course cards should show the same weekly classes as
+the timetable. The remaining differences are listed in REMAINING.
 
 ## Open questions (for the client)
 
