@@ -134,8 +134,8 @@ of this size.
 
 ## 2026-11-10: Teacher names on the Wochenkurse timetable
 
-Status: done, teachers for Pilates, Afrikanisches Trommeln, Sevillanas and
-Ballet (Freitag) still missing
+Status: done; the teachers for Pilates, Afrikanisches Trommeln, Sevillanas
+and Ballet (Freitag) were confirmed on 2026-11-11 (see below)
 
 Decision: Each weekly course shows its teacher ("mit Name") and the name
 links to the teacher profile. Courses without a known teacher show no name.

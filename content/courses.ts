@@ -24,7 +24,7 @@ export const courses: Course[] = [
     title: 'Ballett für Erwachsene',
     description:
       'Klassisches Ballett mit strengen Formen der Disziplin und Körperbeherrschung. Verbessert Körperhaltung, Konzentration und Koordination. Fördert Körperbewusstsein, Selbstvertrauen und reduziert Stress.',
-    schedule: ['Mittwochs 18:30 - 19:45 Uhr'],
+    schedule: ['Mittwochs 18:30 - 19:45 Uhr', 'Freitags 19:00 - 20:30 Uhr'],
     instructor: 'Asami Krisan',
   },
   {
