@@ -130,7 +130,10 @@ List these every time, with what to check:
   category, photos the same as on the site.
 * Apple Business Connect and OpenStreetMap: the same entry.
 * Local listings (city of Würzburg event calendar, culture portals) and
-  social profiles: same name, address and link; listed in `sameAs`.
+  social profiles: consistent name, address and link. Recommend `sameAs`
+  only for URLs that identify the same entity as the JSON-LD node (for
+  example the club's own social profiles); do not add event listings or
+  pages merely mentioning the club to the organisation's `sameAs`.
 * Ask two or three AI assistants "Was ist Salon77 in Würzburg?" and "Wann
   ist Klein-Montmartre?" and note wrong or missing facts.
 
