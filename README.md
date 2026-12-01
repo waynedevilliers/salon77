@@ -1,5 +1,8 @@
 # Salon77 Website
 
+> TODO(client): the club confirms who owns the code and on which terms it may
+> be used. Until then, see "Copyright" at the end. No licence is granted.
+
 The website of Salon77, the Würzburger Künstlerinitiative e.V. It presents
 the courses, teachers, events and rooms, and takes registrations for the
 Klein-Montmartre market. It is built with Next.js, React and TypeScript and
@@ -21,14 +24,77 @@ npm run format:check # formatting (Prettier)
 npm run knip         # unused files, exports and dependencies
 npm test             # unit tests
 npm run test:coverage # unit tests with coverage (thresholds as in CI)
+npx playwright install chromium   # once, before e2e and the two scripts below
 npm run e2e          # browser tests (Playwright)
 npm run mobile-check -- http://localhost:3001  # phone view numbers and screenshots
 npm run privacy-scan -- http://localhost:3300  # cookies, storage and outside requests (production build)
-npx playwright install chromium   # once, before e2e and the two scripts above
 ```
 
-Deployment: any host that runs Next.js. Set the variables from `.env.example`
-on the host.
+Ports: the dev server uses 3001, `npm start` uses 3000 unless set otherwise,
+and the privacy scan and Lighthouse use a production build on 3300.
+
+## Deployment
+
+The site needs a Node.js server; a static export is not enough. It is built
+for Vercel but runs on any host with Node.js.
+
+Requirements: Node.js 22 (`.nvmrc`) and npm. About 2 GB of memory for the
+build. The `.next` folder must be writable at runtime (page and image cache).
+
+```bash
+npm ci                       # exact versions from package-lock.json
+npm run build
+npm start                    # port 3000
+npm start -- -p 8080         # another port (or set PORT=8080)
+```
+
+Environment variables (see `.env.example`; set them on the host, never in the
+repository):
+
+| Variable | Meaning |
+| --- | --- |
+| `EMAIL_HOST` | SMTP server for registration emails (required for the form) |
+| `EMAIL_PORT` | SMTP port, usually 587 |
+| `EMAIL_SECURE` | `true` for port 465, otherwise `false` |
+| `EMAIL_USER` | SMTP login; empty if the server needs none |
+| `EMAIL_PASS` | SMTP password; empty if the server needs none |
+| `EMAIL_FROM` | Sender, for example `Salon77 <info@salon77.de>` (required) |
+| `REGISTRATION_EMAIL` | Address that receives Klein-Montmartre registrations (required) |
+
+They are read at runtime, so a change needs a restart, not a new build.
+Without the required email variables the form shows an error with a short
+code instead of sending. The form is switched off in
+`content/registration.ts` (`enabled`) until the Datenschutz text covers it.
+
+What needs the server:
+
+- The Klein-Montmartre registration (`/veranstaltungen/klein-montmartre/anmelden`)
+  sends its data through a server action.
+- The home page, the Klein-Montmartre page and teacher profiles are partly
+  prerendered and stream the rest per request.
+- All pages are prerendered and refreshed once a day (`cacheLife('days')` in
+  `lib/current-year.ts`).
+
+Images are optimised by next/image with `sharp`, which npm installs with
+Next.js for the host's platform (glibc and musl builds are in the lockfile).
+Run `npm ci` on the host or in a build image of the same platform, not on a
+different machine.
+
+Reverse proxy: the registration rate limit reads the visitor address from the
+last entry of `X-Forwarded-For` (`lib/client-key.ts`). The proxy in front of
+the app must append the visitor address there (nginx:
+`proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`). With more
+than one proxy or a CDN in front, adjust `lib/client-key.ts`. The app must be
+reachable only through the proxy (for example `npm start -- -H 127.0.0.1`, or
+a firewall rule), or visitors could send their own `X-Forwarded-For` and avoid
+the limit. Run one process: the limit is kept in memory per process. Security headers
+come from the app (`next.config.ts`); the proxy should not remove them. HTTPS
+ends at the proxy. The app sends HSTS with `includeSubDomains; preload`
+(`lib/security-headers.ts`), so every subdomain of the domain must serve HTTPS.
+
+Updates: changes reach `main` through a pull request with green CI. To deploy,
+pull `main` on the host, then `npm ci`, `npm run build` and restart the
+process.
 
 ## Folder structure
 
@@ -87,3 +153,15 @@ open question. Next steps are in [docs/REMAINING.md](docs/REMAINING.md).
 
 See [docs/DECISIONS.md](docs/DECISIONS.md) for the design decisions and the
 reasons for them.
+
+## Maintainer and hosting
+
+Maintained by Wayne de Villiers. Hosted by Amadeus (TODO(client): confirm
+name). Contact through the club: info@salon77.de.
+
+## Copyright
+
+© 2026 Salon 77 e.V. (Würzburger Künstlerinitiative e.V.). All rights
+reserved. The code, texts and images may not be reused without permission.
+
+TODO(client): confirm the exact legal name.

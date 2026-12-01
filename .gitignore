@@ -22,7 +22,9 @@
 
 # misc
 .DS_Store
+Thumbs.db
 *.pem
+*.swp
 
 # debug
 npm-debug.log*
@@ -45,10 +47,12 @@ next-env.d.ts
 /test-results/
 /playwright-report/
 /.lighthouseci/
+/blob-report/
 
 # local screenshots and captures
 /public/screenshots/
 /.vscode/
+/.idea/
 
 # local Claude Code settings (personal, not shared)
 .claude/settings.local.json
@@ -59,3 +63,7 @@ next-env.d.ts
 
 # Agent reports, screenshots and scan results stay local (owner's choice)
 docs/reviews/
+
+# private notes (the repository is public)
+*.local.md
+private/

@@ -21,9 +21,9 @@ Waiting on the club (send with `/client-list`):
 - Datenschutz text (blocks launch and the form).
 - Address for registration emails (perhaps `kmm@salon77.de`) and the
   mailbox's SMTP login; see "Owner" below.
-- Mercedes Sebald Arguisuelas: Kontakt says "2. Vorsitzende", the Impressum
-  says 1. Vorsitzender (Simon Orth 2.). Which is right?
-- The other open questions in `docs/DECISIONS.md`.
+- Board titles and names in Kontakt and Impressum.
+- The other open questions in `docs/DECISIONS.md`, and the details in
+  `docs/private.local.md` (local only, git-ignored).
 
 Leave the untracked `public/images/`, `public/logo/` and
 `public/dozenten_images/Andre_200x0.png` alone unless the owner asks.
@@ -52,7 +52,6 @@ Last agent reports: `docs/reviews/2026-11-24-*.md` (full run) and
     timetable also has "Kinderballett (ab 8 mit Vorkenntnisse)".
   - Is the Friday "Ballet" (19:00 - 20:30 Uhr) the same "Ballett für
     Erwachsene" class? The card now lists it.
-  - Simon Ort (teacher data) or Simon Orth (Impressum)?
 - Course texts in "Sie" instead of "du": Akkordeon ("Erlernen Sie"),
   Fotografie ("Erlernen Sie"), Moderner Tanz ("Erkunden Sie Ihr").
 
@@ -84,7 +83,8 @@ Last agent reports: `docs/reviews/2026-11-24-*.md` (full run) and
    teacher profiles), the Instagram URL on Klein-Montmartre, and the
    Klein-Montmartre dates on Klein-Montmartre and /veranstaltungen (they stay
    after 8 May 2027; past dates still get Event JSON-LD).
-3. Mercedes' title on Kontakt or in the Impressum, once the club answers.
+3. Board titles and names on Kontakt and in the Impressum, once the club
+   answers.
 4. The 📍 emoji before the location on the event cards
    (`components/EventCard.tsx`): replace with an icon such as `MapPinIcon`
    (local in `components/Footer.tsx`; move it out to reuse it).
@@ -102,9 +102,8 @@ Last agent reports: `docs/reviews/2026-11-24-*.md` (full run) and
 
 ## Blocking launch
 
-- Datenschutz text does not yet cover the registration form, the email
-  provider, hosting or Google Maps, and says cookies are used and nothing is
-  passed on. The form is switched off until the text is in.
+- Datenschutz text: update pending (club); details in
+  `docs/private.local.md`. The form is switched off until the text is in.
 
 ## Code, not started (no launch blocker)
 
