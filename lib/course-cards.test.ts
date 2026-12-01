@@ -17,6 +17,7 @@ describe('courseCardsByTeacher', () => {
     expect(cards[0].map((course) => course.title)).toEqual([
       'Kindertanz & -Ballett',
       'Moderner Tanz: Zeitgenössischer Tanz',
+      'Pilates',
       'Taiji',
     ]);
   });

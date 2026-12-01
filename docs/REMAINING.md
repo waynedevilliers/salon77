@@ -41,6 +41,28 @@ Last agent reports: `docs/reviews/2026-11-24-*.md` (full run) and
   `content/home.ts`).
 - Profiles for the teachers without one (`TODO(client)` in
   `components/CourseCard.tsx`).
+- Course cards vs the Wochenkurse timetable (owner to decide):
+  - Kindertanz & -Ballett card shows Freitag 15:00 - 16:20 Uhr; the
+    timetable has two slots (15:00 - 16:00 and 15:30 - 16:20 Uhr).
+  - Bass (Montag and Freitag ab 14:00 Uhr) is not in the timetable.
+  - Akkordeon: the timetable has two groups (Crash-Gruppe, leicht
+    Fortgeschrittene, and Fortgeschrittene); the card shows only the times.
+  - Ages differ: card "Modernes Kinderballett (ab 5 Jahre)", timetable
+    "ab 6"; card "Kreativer Kindertanz (4-5 Jahre)", timetable "ab 4"; the
+    timetable also has "Kinderballett (ab 8 mit Vorkenntnisse)".
+  - Is the Friday "Ballet" (19:00 - 20:30 Uhr) the same "Ballett für
+    Erwachsene" class? The card now lists it.
+  - Simon Ort (teacher data) or Simon Orth (Impressum)?
+- Course texts in "Sie" instead of "du": Akkordeon ("Erlernen Sie"),
+  Fotografie ("Erlernen Sie"), Moderner Tanz ("Erkunden Sie Ihr").
+
+### Open bug
+
+- The owner sees a second breadcrumb "Startseite › Index" above the real one
+  on Unterricht, Wochenkurse, Veranstaltungen, Räumlichkeiten and Kontakt.
+  Not reproduced in dev or a production build (one breadcrumb, no "Index").
+  Best guess: a stale page kept by `cacheComponents`. Next: the URL where it
+  shows and the page visited before.
 
 ### 2. Owner
 
@@ -139,3 +161,7 @@ Last agent reports: `docs/reviews/2026-11-24-*.md` (full run) and
   event image loaded early with `sizes`, one `<main>` per page, headings in
   order, `/dozenten` and `/uebersicht` out of the sitemap (`/uebersicht`
   noindex), README updated.
+- Asami Krisan's course card shows her Friday ballet (19:00 - 20:30 Uhr),
+  as confirmed by the client on 2026-11-11.
+- Akkordeon card lists the two Tuesday times; Pilates is the fourth course
+  on Hsiu-Yun Lu's card (text from the old Pilates page).

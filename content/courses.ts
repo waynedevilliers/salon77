@@ -24,7 +24,7 @@ export const courses: Course[] = [
     title: 'Ballett für Erwachsene',
     description:
       'Klassisches Ballett mit strengen Formen der Disziplin und Körperbeherrschung. Verbessert Körperhaltung, Konzentration und Koordination. Fördert Körperbewusstsein, Selbstvertrauen und reduziert Stress.',
-    schedule: ['Mittwochs 18:30 - 19:45 Uhr'],
+    schedule: ['Mittwochs 18:30 - 19:45 Uhr', 'Freitags 19:00 - 20:30 Uhr'],
     instructor: 'Asami Krisan',
   },
   {
@@ -56,7 +56,7 @@ export const courses: Course[] = [
     title: 'Akkordeon',
     description:
       'Akkordeonunterricht in Kleingruppen. Erlernen Sie die drei Säulen der Musik: Melodie, Harmonie und Rhythmus. Stilrichtungen: Klassik, Pop, Musette, Swing. Fördert Gedächtnis, Konzentration und logisches Denken.',
-    schedule: ['Nach Vereinbarung'],
+    schedule: ['Dienstags 14:45 - 15:45 Uhr', 'Dienstags 17:30 - 18:30 Uhr'],
     instructor: 'Stefanie Koch',
   },
   {
@@ -78,6 +78,13 @@ export const courses: Course[] = [
     description:
       'Künstlerischer Tanz für Erwachsene. Erkunden Sie Ihr Bewegungspotential durch Atemübungen, Yin-Yang-Prinzipien und Tanzkomposition. Mit Pilates kombiniert. Für alle Altersstufen.',
     schedule: ['Donnerstags 18:50 - 19:40 Uhr'],
+    instructor: 'Hsiu-Yun Lu',
+  },
+  {
+    title: 'Pilates',
+    description:
+      'Trainingsmethode für Körper und Geist mit Kraftübungen, Dehnung und bewusster Atmung. Langsame, kontrollierte Bewegungen verbessern Flexibilität, Muskelkraft, Koordination, Körperhaltung und Körperwahrnehmung. Für alle Altersstufen.',
+    schedule: ['Montags 18:10 - 19:20 Uhr', 'Donnerstags 17:40 - 18:50 Uhr'],
     instructor: 'Hsiu-Yun Lu',
   },
   {
