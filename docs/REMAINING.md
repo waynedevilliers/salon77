@@ -1,6 +1,6 @@
 # Remaining work
 
-Status as of 2026-12-01 (`main` at PR #55). The site is built and ready for
+Status as of 2026-12-01 (`main` at PR #56). The site is built and ready for
 launch apart from the Datenschutz text; the registration form is secured and
 switched off until that text is in. Tooling, tests and agents are in place.
 
