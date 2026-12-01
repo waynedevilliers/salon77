@@ -88,9 +88,11 @@ Last agent reports: `docs/reviews/2026-11-24-*.md` (full run) and
 4. The 📍 emoji before the location on the event cards
    (`components/EventCard.tsx`): replace with an icon such as `MapPinIcon`
    (local in `components/Footer.tsx`; move it out to reuse it).
-5. A Lighthouse run at phone speed (no desktop preset), recorded here.
+5. A first run of the `seo` agent (search, local search, AI assistants)
+   before launch; then once a month.
+6. A Lighthouse run at phone speed (no desktop preset), recorded here.
    Switching `lighthouserc.json` itself is its own step (see below).
-6. Small items from the PR #45 review:
+7. Small items from the PR #45 review:
    - `lib/sitemap.test.ts` repeats the sitemap filter; compare against a
      fixed list.
    - Rename `indexableRoutes` (`content/routes.ts`), as it now also holds

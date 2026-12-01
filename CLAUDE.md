@@ -148,5 +148,9 @@ All agents are in `.claude/agents/`, read only, and write one report to
 - performance: after images or anything external change, and before launch.
 - datenschutz: before launch, after adding any service, dependency, cookie or
   form field, after changing legal texts, and once a month.
+- seo: search engines, local search and AI assistants (GEO): metadata,
+  JSON-LD, sitemap, robots, llms.txt, consistent facts, redirects. Before
+  launch, after adding or renaming pages or changing texts or events, and
+  once a month.
 - Command `/client-list`: a German message for the client with every open
   question and TODO(client).
