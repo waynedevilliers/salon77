@@ -27,7 +27,9 @@ function labelFor(
  */
 export default function Breadcrumbs() {
   const pathname = usePathname();
-  if (pathname === '/') return null;
+  // Vercel can prerender the home page as "/index". Without this check its HTML
+  // gets a "Startseite › Index" trail that stays on every page visited next.
+  if (pathname === '/' || pathname === '/index') return null;
 
   const segments = pathname.split('/').filter(Boolean);
   // Teacher profile: Startseite › Unterricht › Dozenten › Name

@@ -23,6 +23,12 @@ describe('Breadcrumbs', () => {
     expect(container).toBeEmptyDOMElement();
   });
 
+  it('is not shown when the home page is prerendered as /index', () => {
+    mockUsePathname.mockReturnValue('/index');
+    const { container } = render(<Breadcrumbs />);
+    expect(container).toBeEmptyDOMElement();
+  });
+
   it('uses the route labels for nested pages', () => {
     mockUsePathname.mockReturnValue('/veranstaltungen/klein-montmartre');
     render(<Breadcrumbs />);
