@@ -349,6 +349,19 @@ Why: `npm audit` failed on `main` with a critical advisory
 and blocked CI on every pull request. No fixed version was two weeks old.
 7.1.0 is the oldest fixed version. The owner chose to fix it now.
 
+## 2026-12-05: Exception to the two-week rule for cross-spawn 7.1.1
+
+Status: done
+
+Decision: cross-spawn 7.1.1 (released 2026-11-28) replaces 7.1.0, again
+before it is two weeks old. 7.1.1 is the oldest fixed version. Only the
+lockfile changes.
+
+Why: A new high advisory (GHSA-w3gc-668g-rf8f, published 2026-12-04,
+command injection on Windows, reached through ESLint) covers 7.1.0, so
+`npm audit` failed and blocked CI on every pull request. The owner chose the
+same exception as for 7.1.0 instead of waiting until 2026-12-12.
+
 ## 2026-12-01: Course cards follow the Wochenkurse timetable
 
 Status: done
