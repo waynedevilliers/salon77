@@ -60,8 +60,9 @@ repository):
 
 They are read at runtime, so a change needs a restart, not a new build.
 Without the required email variables the form shows an error with a short
-code instead of sending. The form is switched off in
-`content/registration.ts` (`enabled`) until the Datenschutz text covers it.
+code instead of sending. The form can be switched off in
+`content/registration.ts` (`enabled`); emails go through Resend (see
+`docs/DECISIONS.md`).
 
 What needs the server:
 

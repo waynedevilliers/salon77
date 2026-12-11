@@ -312,7 +312,7 @@ when it changes.
 
 ## 2026-11-24: Registration form off until the Datenschutz text is in
 
-Status: done
+Status: superseded on 2026-12-11 (form switched on, see below)
 
 Decision: The online registration form is switched off (`enabled: false` in
 `content/registration.ts`). The registration page returns 404, the "Jetzt
@@ -416,6 +416,49 @@ owner. Which AI crawlers to allow stays the owner's decision.
 Why: The owner wants the club to come up in search and in AI assistants
 such as ChatGPT and Claude.
 
+## 2026-12-11: Registration emails through Resend; Datenschutz updated; form on
+
+Status: done (hosting name and storage period still with the club)
+
+Decision: Registration emails go to kmm@salon77.de through Resend (EU
+region), over SMTP, so the code stays as it is and only the host settings
+change. The Resend account is the club's; Julius added its DNS entries
+(salon77.de verified on 2026-12-11); nobody shares the club's mail
+passwords. The Datenschutz page gets the missing sections: hosting, contact
+by email or phone, the Klein-Montmartre form (fields, purpose, legal basis,
+Resend, rate limit, storage), Google Maps after a click (with § 25 TDDDG),
+and self-hosted fonts. Existing text that contradicted the new site is
+corrected: the site sets no cookies (checked on the live site), server logs
+include the IP address, and data does reach processors (Resend, Google).
+
+The owner switched the form on in this step, before the club has named the
+hosting provider and confirmed how long registrations are kept; both stay
+TODO(client) and block launch.
+
+Why: The club will not hand out mailbox passwords, and salon77.de's SPF
+record (`-all`) only accepts mail sent through authorised servers, so a
+verified sending service is needed. The owner asked to add what is missing
+to the Datenschutz text in standard GDPR form, changing existing text only
+where the new form or site made it wrong. The hosting
+provider and how long registrations are kept still need the club
+(TODO(client) in `app/datenschutz/page.tsx`).
+
+## 2026-12-11: No cookie banner
+
+Status: done
+
+Decision: The site has no cookie banner. It sets no cookies and stores
+nothing in the browser (checked on the live site); the Google Maps map
+loads only after "Karte laden", which is the consent for it. The Datenschutz
+page says so.
+
+Why: A banner is only required for storage that is not strictly necessary
+(§ 25 TDDDG). One without anything to agree to would state something untrue,
+cover the page on phones and slow the first paint. Add a banner with real
+choices when something that sets cookies is added (statistics, YouTube,
+an Instagram feed). The old site (ExpressionEngine) set four cookies,
+including visit tracking for a year, without a banner.
+
 ## Open questions (for the client)
 
 - Confirm the board titles and names in Kontakt and Impressum.
@@ -423,6 +466,6 @@ such as ChatGPT and Claude.
   show times. Decide whether Wochenkurse becomes a weekly timetable
   view of the same data or is dropped.
 - Placeholder texts marked TODO in the content files.
-- Datenschutz text: update pending (club). Details in
-  `docs/private.local.md`.
+- Datenschutz text: name the hosting provider and confirm how long
+  registrations are kept (TODO(client) in `app/datenschutz/page.tsx`).
 - Registration form: is 100 m² the right upper limit for the stand area?
