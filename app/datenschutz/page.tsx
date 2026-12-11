@@ -245,7 +245,7 @@ export default function Datenschutz() {
               </p>
             </section>
 
-            {/* TODO(client): confirm how long registrations are kept. */}
+            {/* TODO(client): confirm that kmm@salon77.de deletes registrations at the latest three months after each market (proposal). */}
             <section>
               <h2
                 className="text-2xl font-bold mb-4"
@@ -270,12 +270,17 @@ export default function Datenschutz() {
               </p>
               <p className="mb-4">
                 Ihre Anmeldung wird uns als E-Mail zugestellt. Für den Versand
-                nutzen wir den Dienst Resend der Resend, Inc. (USA) als
-                Auftragsverarbeiter. Die Daten werden in einem Rechenzentrum in
-                der EU (Irland) verarbeitet. Soweit dabei Daten in die USA
-                übermittelt werden, geschieht dies auf Grundlage der
-                Standardvertragsklauseln der EU-Kommission. Mit Resend besteht
-                ein Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO).
+                nutzen wir den Dienst Resend der Plus Five Five, Inc., 2261
+                Market Street #5039, San Francisco, CA 94114, USA, als
+                Auftragsverarbeiter. Die E-Mails werden aus der EU (Irland)
+                versendet; gespeichert und verarbeitet werden die Daten bei
+                Resend jedoch in den USA. Die Übermittlung in die USA erfolgt
+                auf Grundlage der Standardvertragsklauseln der EU-Kommission;
+                zusätzlich ist Resend nach dem EU-US Data Privacy Framework
+                zertifiziert. Mit Resend besteht ein Vertrag zur
+                Auftragsverarbeitung (Art. 28 DSGVO). Resend speichert die
+                versendeten E-Mails und die zugehörigen Protokolle 30 Tage und
+                löscht sie danach automatisch.
               </p>
               <p className="mb-4">
                 Zum Schutz vor Missbrauch verarbeiten wir beim Absenden des
@@ -288,9 +293,10 @@ export default function Datenschutz() {
                 (Art. 6 Abs. 1 lit. f DSGVO).
               </p>
               <p className="mb-6">
-                Wir speichern Ihre Anmeldung, solange sie für die Durchführung
-                und Abrechnung des jeweiligen Marktes erforderlich ist, und
-                löschen sie danach, sofern keine gesetzlichen
+                Die Anmeldung erreicht uns im Postfach kmm@salon77.de, das bei
+                der DomainFactory GmbH als Auftragsverarbeiter betrieben wird.
+                Wir löschen die E-Mail mit Ihrer Anmeldung spätestens drei
+                Monate nach dem jeweiligen Markt, sofern keine gesetzlichen
                 Aufbewahrungspflichten entgegenstehen.
               </p>
             </section>

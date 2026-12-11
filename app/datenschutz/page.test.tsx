@@ -18,7 +18,7 @@ describe('Datenschutz page', () => {
 
   it('names the email service and links to the Google privacy policy', () => {
     render(<Datenschutz />);
-    expect(screen.getByText(/Resend, Inc\./)).toBeVisible();
+    expect(screen.getByText(/Plus Five Five, Inc\./)).toBeVisible();
     expect(
       screen.getByRole('link', { name: 'https://policies.google.com/privacy' })
     ).toHaveAttribute('href', 'https://policies.google.com/privacy');

@@ -107,8 +107,13 @@ Last agent reports: `docs/reviews/2026-11-24-*.md` (full run) and
 
 - Datenschutz: two facts from the club. The hosting provider (with the
   processing contract and, if outside the EU, the basis for the transfer;
-  the Hosting section states such a contract), and how long registrations
-  are kept. A legal check is advisable.
+  the Hosting section states such a contract). A legal check is advisable.
+- Replace the Resend API key before launch: it was shared in a chat. New key
+  with "Sending access" for salon77.de only, in `.env.local` and on the host;
+  delete the old one in Resend.
+- The club confirms the deletion period in Datenschutz (proposal: emails in
+  kmm@salon77.de deleted at the latest three months after each market) and
+  actually deletes them.
 - Email settings on the live host (Vercel or Julius's server), same as
   `.env.local`.
 - Redirects from the old site's addresses (next step).
