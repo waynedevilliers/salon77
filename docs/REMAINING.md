@@ -63,14 +63,6 @@ Last agent reports: `docs/reviews/2026-11-24-*.md` (full run) and
 - Course texts in "Sie" instead of "du": Akkordeon ("Erlernen Sie"),
   Fotografie ("Erlernen Sie"), Moderner Tanz ("Erkunden Sie Ihr").
 
-### Open bug
-
-- The owner sees a second breadcrumb "Startseite › Index" above the real one
-  on Unterricht, Wochenkurse, Veranstaltungen, Räumlichkeiten and Kontakt.
-  Not reproduced in dev or a production build (one breadcrumb, no "Index").
-  Best guess: a stale page kept by `cacheComponents`. Next: the URL where it
-  shows and the page visited before.
-
 ### 2. Owner
 
 - Email settings for the registration form on the host, through Resend:
@@ -180,5 +172,8 @@ Last agent reports: `docs/reviews/2026-11-24-*.md` (full run) and
   noindex), README updated.
 - Asami Krisan's course card shows her Friday ballet (19:00 - 20:30 Uhr),
   as confirmed by the client on 2026-11-11.
+- Breadcrumb "Startseite › Index" on Vercel: the home page was prerendered as
+  `/index`, and that trail stayed on every page visited next. Fixed in
+  `components/Breadcrumbs.tsx`.
 - Akkordeon card lists the two Tuesday times; Pilates is the fourth course
   on Hsiu-Yun Lu's card (text from the old Pilates page).
