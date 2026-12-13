@@ -1,8 +1,10 @@
 # Remaining work
 
-Status as of 2026-12-01 (`main` at PR #56). The site is built and ready for
-launch apart from the Datenschutz text; the registration form is secured and
-switched off until that text is in. Tooling, tests and agents are in place.
+Status as of 2026-12-11. The site is built. The Datenschutz text covers the
+new site and the registration form is switched on, sending through Resend to
+kmm@salon77.de. Before launch: the club's two Datenschutz facts, the redirects
+from the old addresses and the hosting with Julius. Tooling, tests and agents
+are in place.
 
 ## Start here (next session)
 
@@ -18,9 +20,15 @@ switched off until that text is in. Tooling, tests and agents are in place.
 
 Waiting on the club (send with `/client-list`):
 
-- Datenschutz text (blocks launch and the form).
-- Address for registration emails (perhaps `kmm@salon77.de`) and the
-  mailbox's SMTP login; see "Owner" below.
+- Datenschutz: the missing sections are added (2026-12-03). The club
+  still names the hosting provider and confirms how long registrations are
+  kept (TODO(client) in `app/datenschutz/page.tsx`); a legal check is
+  advisable.
+- Registration emails: done. Julius added the Resend DNS entries and
+  salon77.de is verified (2026-12-11); a test registration was delivered.
+  Replace the API key (it was shared in a chat) with a sending-only key.
+- Hosting with Julius: Vercel or his DomainFactory servers; he needs the DNS
+  target values and a go-ahead for the switch.
 - Board titles and names in Kontakt and Impressum.
 - The other open questions in `docs/DECISIONS.md`, and the details in
   `docs/private.local.md` (local only, git-ignored).
@@ -57,9 +65,11 @@ Last agent reports: `docs/reviews/2026-11-24-*.md` (full run) and
 
 ### 2. Owner
 
-- Email (SMTP) settings for the registration form on the host:
-  `EMAIL_HOST`, `EMAIL_FROM`, `REGISTRATION_EMAIL` and, if needed,
-  `EMAIL_USER`/`EMAIL_PASS` (see `.env.example`).
+- Email settings for the registration form on the host, through Resend:
+  `EMAIL_HOST=smtp.resend.com`, `EMAIL_PORT=465`, `EMAIL_SECURE=true`,
+  `EMAIL_USER=resend`, `EMAIL_PASS=<API key>`,
+  `EMAIL_FROM="Salon77 Formular <formular@salon77.de>"`,
+  `REGISTRATION_EMAIL=kmm@salon77.de`. Test locally in `.env.local` first.
 - Dependabot: merge the major updates one at a time, letting CI run after
   each. vitest and `@vitest/*` come as one group; @types/node majors are
   skipped (it follows Node 22). If `npm install` of a vitest major fails with
@@ -68,9 +78,9 @@ Last agent reports: `docs/reviews/2026-11-24-*.md` (full run) and
 
 ### 3. When we resume (code, in this order)
 
-1. Datenschutz text, once the club or a lawyer supplies it; then switch the
-   form back on (`enabled: true` in `content/registration.ts`) and run the
-   datenschutz agent.
+1. Once the club has filled the Datenschutz TODOs (hosting provider, how long
+   registrations are kept): run the datenschutz agent. The form is already
+   on (owner's decision, 2026-12-11).
 2. Hand-typed facts outside `content/`: `info@salon77.de` (Kontakt, Footer,
    teacher profiles), the Instagram URL on Klein-Montmartre, and the
    Klein-Montmartre dates on Klein-Montmartre and /veranstaltungen (they stay
@@ -89,15 +99,24 @@ Last agent reports: `docs/reviews/2026-11-24-*.md` (full run) and
      fixed list.
    - Rename `indexableRoutes` (`content/routes.ts`), as it now also holds
      pages outside the sitemap.
-   - e2e check that the registration page is 404 while the form is off.
    - Photo zoom on hover in EventCard (`hover:scale-105`) ignores reduced
      motion; use the `motion-safe:` pattern MenuCard already has.
    - Delete the stray `public/dozenten_images/assami krisan.jpeg`.
 
 ## Blocking launch
 
-- Datenschutz text: update pending (club); details in
-  `docs/private.local.md`. The form is switched off until the text is in.
+- Datenschutz: two facts from the club. The hosting provider (with the
+  processing contract and, if outside the EU, the basis for the transfer;
+  the Hosting section states such a contract). A legal check is advisable.
+- Replace the Resend API key before launch: it was shared in a chat. New key
+  with "Sending access" for salon77.de only, in `.env.local` and on the host;
+  delete the old one in Resend.
+- The club confirms the deletion period in Datenschutz (proposal: emails in
+  kmm@salon77.de deleted at the latest three months after each market) and
+  actually deletes them.
+- Email settings on the live host (Vercel or Julius's server), same as
+  `.env.local`.
+- Redirects from the old site's addresses (next step).
 
 ## Code, not started (no launch blocker)
 

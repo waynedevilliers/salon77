@@ -168,12 +168,10 @@ export default function Datenschutz() {
               </h2>
               <p className="mb-4">
                 Wenn Sie auf unsere Website zugreifen, werden automatisch
-                mittels eines Cookies Informationen allgemeiner Natur erfasst.
-                Diese Informationen (Server-Logfiles) beinhalten etwa die Art
-                des Webbrowsers, das verwendete Betriebssystem, den Domainnamen
-                Ihres Internet-Service-Providers und ähnliches. Hierbei handelt
-                es sich ausschließlich um Informationen, welche keine
-                Rückschlüsse auf Ihre Person zulassen.
+                Informationen allgemeiner Natur erfasst. Diese Informationen
+                (Server-Logfiles) beinhalten etwa Ihre IP-Adresse, die Art des
+                Webbrowsers, das verwendete Betriebssystem, den Domainnamen
+                Ihres Internet-Service-Providers und ähnliches.
               </p>
               <p className="mb-4">
                 Diese Informationen sind technisch notwendig, um von Ihnen
@@ -195,14 +193,165 @@ export default function Datenschutz() {
               <p className="mb-4">
                 Die Verarbeitung Ihrer personenbezogenen Daten basiert auf
                 unserem berechtigten Interesse aus den vorgenannten Zwecken zur
-                Datenerhebung. Wir verwenden Ihre Daten nicht, um Rückschlüsse
-                auf Ihre Person zu ziehen. Empfänger der Daten sind nur die
-                verantwortliche Stelle und ggf. Auftragsverarbeiter.
+                Datenerhebung (Art. 6 Abs. 1 lit. f DSGVO). Wir verwenden Ihre
+                Daten nicht, um Rückschlüsse auf Ihre Person zu ziehen.
+                Empfänger der Daten sind nur die verantwortliche Stelle und ggf.
+                Auftragsverarbeiter.
               </p>
               <p className="mb-6">
-                Anonyme Informationen dieser Art werden von uns ggfs.
-                statistisch ausgewertet, um unseren Internetauftritt und die
-                dahinterstehende Technik zu optimieren.
+                Informationen dieser Art werden von uns ggfs. in anonymisierter
+                Form statistisch ausgewertet, um unseren Internetauftritt und
+                die dahinterstehende Technik zu optimieren.
+              </p>
+            </section>
+
+            {/* TODO(client): name the hosting provider once it is chosen. */}
+            <section>
+              <h2
+                className="text-2xl font-bold mb-4"
+                style={{ color: 'var(--color-accent-text)' }}
+              >
+                Hosting
+              </h2>
+              <p className="mb-6">
+                Unsere Website wird bei einem externen Dienstleister (Hoster)
+                betrieben. Die beim Besuch der Website anfallenden Daten, etwa
+                die Server-Logfiles und die über das Anmeldeformular gesendeten
+                Angaben, werden auf dessen Servern verarbeitet. Mit dem Hoster
+                besteht ein Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO).
+                Rechtsgrundlage ist unser berechtigtes Interesse an einer
+                sicheren und zuverlässigen Bereitstellung der Website (Art. 6
+                Abs. 1 lit. f DSGVO).
+              </p>
+            </section>
+
+            <section>
+              <h2
+                className="text-2xl font-bold mb-4"
+                style={{ color: 'var(--color-accent-text)' }}
+              >
+                Kontakt per E-Mail oder Telefon
+              </h2>
+              <p className="mb-6">
+                Wenn Sie uns per E-Mail oder Telefon kontaktieren, verarbeiten
+                wir Ihre Angaben (zum Beispiel Name, E-Mail-Adresse,
+                Telefonnummer und Ihre Nachricht), um Ihre Anfrage zu
+                beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO,
+                wenn Ihre Anfrage mit einem Vertrag oder dessen Anbahnung
+                zusammenhängt, sonst unser berechtigtes Interesse an der
+                Beantwortung Ihrer Anfrage (Art. 6 Abs. 1 lit. f DSGVO). Wir
+                löschen Ihre Angaben, wenn Ihre Anfrage erledigt ist und keine
+                gesetzlichen Aufbewahrungspflichten entgegenstehen.
+              </p>
+            </section>
+
+            {/* TODO(client): confirm that kmm@salon77.de deletes registrations at the latest three months after each market (proposal). */}
+            <section>
+              <h2
+                className="text-2xl font-bold mb-4"
+                style={{ color: 'var(--color-accent-text)' }}
+              >
+                Anmeldeformular Klein-Montmartre
+              </h2>
+              <p className="mb-4">
+                Für die Anmeldung als Ausstellerin oder Aussteller beim
+                Kunsthandwerkermarkt Klein-Montmartre bieten wir ein
+                Online-Formular an. Dabei verarbeiten wir folgende Angaben:
+                Vorname, Nachname, Adresse, E-Mail-Adresse, Telefonnummer, die
+                benötigte Fläche und die Beschreibung dessen, was Sie
+                präsentieren oder verkaufen möchten.
+              </p>
+              <p className="mb-4">
+                Wir nutzen diese Angaben, um Ihre Anmeldung zu bearbeiten, die
+                Standplätze zu planen und Sie zum Markt zu kontaktieren.
+                Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Durchführung
+                vorvertraglicher Maßnahmen und Vertragserfüllung). Ohne diese
+                Angaben können wir Ihre Anmeldung nicht bearbeiten.
+              </p>
+              <p className="mb-4">
+                Ihre Anmeldung wird uns als E-Mail zugestellt. Für den Versand
+                nutzen wir den Dienst Resend der Plus Five Five, Inc., 2261
+                Market Street #5039, San Francisco, CA 94114, USA, als
+                Auftragsverarbeiter. Die E-Mails werden aus der EU (Irland)
+                versendet; gespeichert und verarbeitet werden die Daten bei
+                Resend jedoch in den USA. Die Übermittlung in die USA erfolgt
+                auf Grundlage der Standardvertragsklauseln der EU-Kommission;
+                zusätzlich ist Resend nach dem EU-US Data Privacy Framework
+                zertifiziert. Mit Resend besteht ein Vertrag zur
+                Auftragsverarbeitung (Art. 28 DSGVO). Resend speichert die
+                versendeten E-Mails und die zugehörigen Protokolle 30 Tage und
+                löscht sie danach automatisch.
+              </p>
+              <p className="mb-4">
+                Zum Schutz vor Missbrauch verarbeiten wir beim Absenden des
+                Formulars kurzzeitig Ihre IP-Adresse, um zu viele Anfragen in
+                kurzer Zeit zu begrenzen. Sie wird nur im Arbeitsspeicher des
+                Servers gehalten, nicht in Dateien oder Datenbanken gespeichert,
+                nach 15 Minuten nicht mehr berücksichtigt und spätestens beim
+                Neustart des Servers gelöscht. Rechtsgrundlage ist unser
+                berechtigtes Interesse an einem sicheren Betrieb des Formulars
+                (Art. 6 Abs. 1 lit. f DSGVO).
+              </p>
+              <p className="mb-6">
+                Die Anmeldung erreicht uns im Postfach kmm@salon77.de, das bei
+                der DomainFactory GmbH als Auftragsverarbeiter betrieben wird.
+                Wir löschen die E-Mail mit Ihrer Anmeldung spätestens drei
+                Monate nach dem jeweiligen Markt, sofern keine gesetzlichen
+                Aufbewahrungspflichten entgegenstehen.
+              </p>
+            </section>
+
+            <section>
+              <h2
+                className="text-2xl font-bold mb-4"
+                style={{ color: 'var(--color-accent-text)' }}
+              >
+                Google Maps
+              </h2>
+              <p className="mb-4">
+                Auf unserer Website können Sie eine Karte von Google Maps
+                anzeigen. Anbieter ist die Google Ireland Limited, Gordon House,
+                Barrow Street, Dublin 4, Irland. Die Karte wird erst geladen,
+                wenn Sie auf „Karte laden“ klicken. Vorher wird keine Verbindung
+                zu Google hergestellt.
+              </p>
+              <p className="mb-4">
+                Nach dem Klick werden Daten, unter anderem Ihre IP-Adresse, an
+                Server von Google übertragen und dort verarbeitet. Dabei können
+                Daten auch an die Google LLC in den USA übermittelt werden.
+                Google ist nach dem EU-US Data Privacy Framework zertifiziert.
+                Rechtsgrundlage ist Ihre Einwilligung durch den Klick (Art. 6
+                Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG). Sie können sie
+                jederzeit mit Wirkung für die Zukunft widerrufen, indem Sie die
+                Seite neu laden. Ihre Wahl wird nicht gespeichert: Beim nächsten
+                Besuch wird die Karte erst nach einem erneuten Klick geladen.
+              </p>
+              <p className="mb-6">
+                Weitere Informationen finden Sie in der Datenschutzerklärung von
+                Google:{' '}
+                <a
+                  href="https://policies.google.com/privacy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline hover:opacity-75"
+                  style={{ color: 'var(--color-sage-text)' }}
+                >
+                  https://policies.google.com/privacy
+                </a>
+              </p>
+            </section>
+
+            <section>
+              <h2
+                className="text-2xl font-bold mb-4"
+                style={{ color: 'var(--color-accent-text)' }}
+              >
+                Schriftarten
+              </h2>
+              <p className="mb-6">
+                Die Schriftarten auf unserer Website werden von unserem eigenen
+                Server geladen. Dabei wird keine Verbindung zu Servern Dritter,
+                etwa Google Fonts, hergestellt.
               </p>
             </section>
 
@@ -214,36 +363,13 @@ export default function Datenschutz() {
                 Cookies
               </h2>
               <p className="mb-4">
-                Wie viele andere Webseiten verwenden wir auch so genannte
-                „Cookies“. Cookies sind kleine Textdateien, die von einem
-                Websiteserver auf Ihre Festplatte übertragen werden. Hierdurch
-                erhalten wir automatisch bestimmte Daten wie z. B. IP-Adresse,
-                verwendeter Browser, Betriebssystem und Ihre Verbindung zum
-                Internet.
+                Unsere Website verwendet keine Cookies und speichert keine Daten
+                in Ihrem Browser.
               </p>
               <p className="mb-4">
-                Cookies können nicht verwendet werden, um Programme zu starten
-                oder Viren auf einen Computer zu übertragen. Anhand der in
-                Cookies enthaltenen Informationen können wir Ihnen die
-                Navigation erleichtern und die korrekte Anzeige unserer
-                Webseiten ermöglichen.
-              </p>
-              <p className="mb-4">
-                In keinem Fall werden die von uns erfassten Daten an Dritte
-                weitergegeben oder ohne Ihre Einwilligung eine Verknüpfung mit
-                personenbezogenen Daten hergestellt.
-              </p>
-              <p className="mb-4">
-                Natürlich können Sie unsere Website grundsätzlich auch ohne
-                Cookies betrachten. Internet-Browser sind regelmäßig so
-                eingestellt, dass sie Cookies akzeptieren. Im Allgemeinen können
-                Sie die Verwendung von Cookies jederzeit über die Einstellungen
-                Ihres Browsers deaktivieren. Bitte verwenden Sie die
-                Hilfefunktionen Ihres Internetbrowsers, um zu erfahren, wie Sie
-                diese Einstellungen ändern können. Bitte beachten Sie, dass
-                einzelne Funktionen unserer Website möglicherweise nicht
-                funktionieren, wenn Sie die Verwendung von Cookies deaktiviert
-                haben.
+                Wenn Sie die Karte von Google Maps laden, kann Google eigene
+                Cookies setzen. Einzelheiten dazu finden Sie im Abschnitt
+                „Google Maps“.
               </p>
             </section>
 
