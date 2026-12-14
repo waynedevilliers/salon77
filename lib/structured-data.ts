@@ -1,5 +1,5 @@
 import { site } from '@/content/site';
-import { indexableRoutes } from '@/content/routes';
+import { siteRoutes } from '@/content/routes';
 
 const context = 'https://schema.org';
 
@@ -15,7 +15,7 @@ export function breadcrumbJsonLd(path: string, lastLabel?: string) {
     '@context': context,
     '@type': 'BreadcrumbList',
     itemListElement: items.map((item, index) => {
-      const route = indexableRoutes.find((r) => r.path === item.path);
+      const route = siteRoutes.find((r) => r.path === item.path);
       return {
         '@type': 'ListItem',
         position: index + 1,
