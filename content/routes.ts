@@ -11,7 +11,7 @@ interface SiteRoute {
  * Pages with their breadcrumb labels. All of them are in the sitemap except
  * those marked `inSitemap: false`.
  */
-export const indexableRoutes: SiteRoute[] = [
+export const siteRoutes: SiteRoute[] = [
   { path: '/', label: 'Startseite', priority: 1, changeFrequency: 'weekly' },
   {
     path: '/uebersicht',
