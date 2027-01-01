@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { indexableRoutes } from '@/content/routes';
+import { siteRoutes } from '@/content/routes';
 import { findInstructor } from '@/lib/instructors';
 
 /** Label for one path segment: the route label, an instructor name, or the segment itself. */
@@ -12,7 +12,7 @@ function labelFor(
   index: number,
   segments: string[]
 ): string {
-  const route = indexableRoutes.find((r) => r.path === path);
+  const route = siteRoutes.find((r) => r.path === path);
   if (route) return route.label;
   if (index === 1 && segments[0] === 'dozenten') {
     const instructor = findInstructor(segment);

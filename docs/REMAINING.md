@@ -1,6 +1,6 @@
 # Remaining work
 
-Status as of 2026-12-11. The site is built. The Datenschutz text covers the
+Status as of 2026-12-14. The site is built. The Datenschutz text covers the
 new site and the registration form is switched on, sending through Resend to
 kmm@salon77.de. Before launch: the club's two Datenschutz facts, the redirects
 from the old addresses and the hosting with Julius. Tooling, tests and agents
@@ -87,21 +87,10 @@ Last agent reports: `docs/reviews/2026-11-24-*.md` (full run) and
    after 8 May 2027; past dates still get Event JSON-LD).
 3. Board titles and names on Kontakt and in the Impressum, once the club
    answers.
-4. The 📍 emoji before the location on the event cards
-   (`components/EventCard.tsx`): replace with an icon such as `MapPinIcon`
-   (local in `components/Footer.tsx`; move it out to reuse it).
-5. A first run of the `seo` agent (search, local search, AI assistants)
+4. A first run of the `seo` agent (search, local search, AI assistants)
    before launch; then once a month.
-6. A Lighthouse run at phone speed (no desktop preset), recorded here.
+5. A Lighthouse run at phone speed (no desktop preset), recorded here.
    Switching `lighthouserc.json` itself is its own step (see below).
-7. Small items from the PR #45 review:
-   - `lib/sitemap.test.ts` repeats the sitemap filter; compare against a
-     fixed list.
-   - Rename `indexableRoutes` (`content/routes.ts`), as it now also holds
-     pages outside the sitemap.
-   - Photo zoom on hover in EventCard (`hover:scale-105`) ignores reduced
-     motion; use the `motion-safe:` pattern MenuCard already has.
-   - Delete the stray `public/dozenten_images/assami krisan.jpeg`.
 
 ## Blocking launch
 
@@ -116,7 +105,11 @@ Last agent reports: `docs/reviews/2026-11-24-*.md` (full run) and
   actually deletes them.
 - Email settings on the live host (Vercel or Julius's server), same as
   `.env.local`.
-- Redirects from the old site's addresses (next step).
+- Redirects from the old site's addresses: Julius sets them up (owner,
+  2026-12-14). Planned mapping: `/kunstbereiche/*` to `/unterricht`,
+  `/programm/wochenkurse/*` to `/wochenkurse`, `/programm/klein-montmatre`
+  (sic, the old address) to `/veranstaltungen/klein-montmartre`, `/programm` and
+  `/programm/veranstaltungen` to `/veranstaltungen`.
 
 ## Code, not started (no launch blocker)
 
@@ -182,3 +175,6 @@ Last agent reports: `docs/reviews/2026-11-24-*.md` (full run) and
   `components/Breadcrumbs.tsx`.
 - Akkordeon card lists the two Tuesday times; Pilates is the fourth course
   on Hsiu-Yun Lu's card (text from the old Pilates page).
+- Event cards show a map pin icon instead of the 📍 emoji; their photo zoom
+  respects reduced motion; `indexableRoutes` renamed to `siteRoutes`; the
+  sitemap test checks a fixed list; the stray `assami krisan.jpeg` deleted.

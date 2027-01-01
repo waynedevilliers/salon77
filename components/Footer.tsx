@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import MapPinIcon from '@/components/MapPinIcon';
 import { site } from '@/content/site';
 
 interface FooterProps {
@@ -6,24 +7,6 @@ interface FooterProps {
 }
 
 const iconClass = 'h-5 w-5 flex-shrink-0';
-
-function MapPinIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      className={iconClass}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
-      <circle cx="12" cy="9.5" r="2.5" />
-    </svg>
-  );
-}
 
 function MailIcon() {
   return (
@@ -72,7 +55,7 @@ export default function Footer({ year }: FooterProps) {
               rel="noopener noreferrer"
               className="inline-flex min-h-11 items-center justify-center gap-2 underline hover:opacity-75"
             >
-              <MapPinIcon />
+              <MapPinIcon className={iconClass} />
               <span>{`Salon 77, ${site.address.street}, ${site.address.postalCode} ${site.address.city}`}</span>
             </a>
             <div className="space-y-2 border-t border-[var(--color-text)]/30 pt-1">

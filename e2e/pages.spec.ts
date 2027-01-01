@@ -1,11 +1,11 @@
 import { test, expect } from '@playwright/test';
-import { indexableRoutes } from '../content/routes';
+import { siteRoutes } from '../content/routes';
 import { registration } from '../content/registration';
 
 // Every page on the site, including the registration form that is not in
 // the sitemap.
 const allPaths = [
-  ...indexableRoutes.map((route) => route.path),
+  ...siteRoutes.map((route) => route.path),
   ...(registration.enabled ? [registration.path] : []),
 ];
 

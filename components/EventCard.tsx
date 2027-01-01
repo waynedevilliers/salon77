@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import ActionLink from '@/components/ActionLink';
+import MapPinIcon from '@/components/MapPinIcon';
 
 interface EventCardProps {
   title: string;
@@ -33,7 +34,7 @@ export default function EventCard({
           fill
           sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 600px"
           preload={preload}
-          className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+          className="w-full h-full object-cover motion-safe:hover:scale-105 transition-transform duration-300"
         />
       </div>
 
@@ -54,10 +55,11 @@ export default function EventCard({
         </p>
 
         <p
-          className="text-xs sm:text-sm mb-4"
+          className="text-xs sm:text-sm mb-4 flex items-center gap-1.5"
           style={{ color: 'var(--color-text-muted)' }}
         >
-          📍 {location}
+          <MapPinIcon className="h-4 w-4 flex-shrink-0" />
+          <span>{location}</span>
         </p>
 
         <p
